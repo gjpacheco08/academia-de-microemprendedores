@@ -1,0 +1,414 @@
+/* ==========================================================================
+   1. RESET Y CONFIGURACIÓN BASE
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #1a202c;
+  background-color: #f7fafc;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   2. ENCABEZADO Y BARRA DE FILTROS (TOOLBAR)
+   ========================================================================== */
+header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  padding: 40px 5%;
+  border-bottom: 3px solid #10b981;
+}
+
+.header-content h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.header-content p {
+  color: #94a3b8;
+  font-size: 1.05rem;
+  max-width: 780px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
+input,
+select {
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  background-color: #1e293b;
+  color: #f8fafc;
+  font: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+  background-color: #0f172a;
+}
+
+input {
+  flex: 1;
+  min-width: 260px;
+}
+
+/* ==========================================================================
+   3. LAYOUT PRINCIPAL (CATÁLOGO + AGENDA LATERAL)
+   ========================================================================== */
+main {
+  display: grid;
+  grid-template-columns: 66% 31%;
+  justify-content: space-between;
+  width: 90%;
+  max-width: 1220px;
+  margin: 36px auto;
+  align-items: start;
+  gap: 24px;
+}
+
+.catalog-header {
+  margin-bottom: 22px;
+}
+
+.catalog-header h2 {
+  font-size: 1.5rem;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.catalog-subtitle {
+  font-size: 0.88rem;
+  color: #64748b;
+  font-weight: 500;
+  display: block;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   4. GRILLA INTERNA DE TARJETAS (2 COLUMNAS)
+   ========================================================================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* ==========================================================================
+   5. TARJETAS DE CURSOS (FLEXBOX INTERNO)
+   ========================================================================== */
+.course {
+  display: flex;
+  flex-direction: column;
+  min-height: 310px;
+  padding: 24px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.course:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
+  border-color: #cbd5e1;
+}
+
+.course[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   6. BADGES DE CATEGORÍAS
+   ========================================================================== */
+.tag {
+  width: max-content;
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Finanzas */
+.tag-finanzas {
+  color: #065f46;
+  background-color: #d1fae5;
+}
+
+/* Estrategia / Lean */
+.tag-estrategia {
+  color: #1e40af;
+  background-color: #dbeafe;
+}
+
+/* Marketing & Ventas */
+.tag-marketing {
+  color: #9a3412;
+  background-color: #ffedd5;
+}
+
+/* Operaciones & Stock */
+.tag-operaciones {
+  color: #5b21b6;
+  background-color: #ede9fe;
+}
+
+/* Legal & Formalización */
+.tag-legal {
+  color: #831843;
+  background-color: #fce7f3;
+}
+
+.course h3 {
+  margin: 14px 0 8px;
+  font-size: 1.15rem;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.course p {
+  color: #475569;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+/* Metadatos (Clases y Nivel) */
+.meta {
+  display: flex;
+  gap: 14px;
+  margin-top: auto; /* Empuja los metadatos y el botón al pie */
+  padding: 18px 0 14px;
+  color: #64748b;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   7. BOTONES Y ESTADOS INTERACTIVOS
+   ========================================================================== */
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.btn-add {
+  background-color: #0f172a;
+  color: #ffffff;
+  border: 1px solid #1e293b;
+}
+
+.btn-add:hover {
+  background-color: #10b981;
+  color: #ffffff;
+  border-color: #10b981;
+}
+
+#confirm {
+  background-color: #10b981;
+  color: #ffffff;
+  width: 100%;
+  margin-top: 10px;
+}
+
+#confirm:hover:not(:disabled) {
+  background-color: #059669;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   8. PANEL LATERAL (AGENDA STICKY)
+   ========================================================================== */
+aside {
+  position: sticky;
+  top: 24px;
+  padding: 24px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+.aside-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.aside-head h2 {
+  font-size: 1.25rem;
+  color: #0f172a;
+}
+
+.count {
+  color: #065f46;
+  background-color: #d1fae5;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+#empty {
+  color: #64748b;
+  padding: 32px 0;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* Lista de cursos en la agenda */
+#schedule {
+  list-style: none;
+  margin: 16px 0;
+}
+
+#schedule li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+#schedule li strong {
+  display: block;
+  font-size: 0.92rem;
+  color: #0f172a;
+}
+
+#schedule small {
+  display: block;
+  color: #64748b;
+  font-size: 0.82rem;
+  margin-top: 2px;
+}
+
+.remove {
+  padding: 6px 10px;
+  color: #b91c1c;
+  background-color: #fee2e2;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.remove:hover {
+  background-color: #fecaca;
+}
+
+/* Mensaje sin resultados */
+#no-results {
+  display: none;
+  padding: 36px;
+  text-align: center;
+  color: #475569;
+  font-size: 1rem;
+  background-color: #ffffff;
+  border-radius: 14px;
+  border: 1px dashed #cbd5e1;
+  margin-top: 12px;
+}
+
+/* ==========================================================================
+   9. NOTIFICACIÓN FLOTANTE (TOAST)
+   ========================================================================== */
+#toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  padding: 14px 22px;
+  color: #ffffff;
+  background-color: #0f172a;
+  border-left: 4px solid #10b981;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 1000;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   10. RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================================================== */
+
+/* En tablets (< 880px): Columna única */
+@media (max-width: 880px) {
+  main {
+    grid-template-columns: 100%;
+    width: 92%;
+    margin: 24px auto;
+  }
+
+  aside {
+    position: static;
+  }
+}
+
+/* En celulares (< 600px): Grilla en 1 columna y toolbar vertical */
+@media (max-width: 600px) {
+  header {
+    padding: 28px 5%;
+  }
+
+  .header-content h1 {
+    font-size: 1.6rem;
+  }
+
+  .toolbar {
+    flex-direction: column;
+  }
+
+  input,
+  select {
+    width: 100%;
+  }
+
+  .grid {
+    grid-template-columns: 100%;
+  }
+}

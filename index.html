@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impulso Emprende - Academia para Microemprendedores</title>
+  <!-- Hoja de estilos externa -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO: Presentación y barra de filtros para microemprendedores -->
+  <header>
+    <div class="header-content">
+      <h1>🚀 Impulso Emprende</h1>
+      <p>Capacitación práctica en finanzas, ventas, modelo de negocio y formalización para hacer crecer tu emprendimiento.</p>
+    </div>
+
+    <!-- Toolbar con buscador en vivo y selectores -->
+    <div class="toolbar">
+      <input 
+        id="search" 
+        type="search" 
+        placeholder="Buscar curso (ej: Finanzas, WhatsApp, Precios)..." 
+        aria-label="Buscar cursos para microemprendedores"
+      >
+      <select id="category" aria-label="Filtrar por categoría">
+        <option value="all">Todas las áreas</option>
+        <option value="finanzas">Finanzas y Costos</option>
+        <option value="estrategia">Modelo de Negocio</option>
+        <option value="marketing">Marketing y Ventas</option>
+        <option value="operaciones">Operaciones y Stock</option>
+        <option value="legal">Legal y Formalización</option>
+      </select>
+      <select id="level" aria-label="Filtrar por nivel">
+        <option value="all">Todos los niveles</option>
+        <option value="inicial">Nivel Inicial</option>
+        <option value="intermedio">Nivel Intermedio</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL: Grilla de Catálogo + Agenda Lateral Sticky -->
+  <main>
+    <!-- Columna Izquierda: Catálogo de cursos -->
+    <section class="catalog">
+      <div class="catalog-header">
+        <h2>Cursos de Formación Emprendedora</h2>
+        <span class="catalog-subtitle">Basado en metodologías OIT (IMESUN) y Lean Startup</span>
+      </div>
+
+      <!-- Grilla de tarjetas -->
+      <div class="grid" id="course-grid">
+        
+        <!-- Curso 1: Finanzas -->
+        <article class="course" data-category="finanzas" data-level="inicial" data-title="Costos y Finanzas para no Financieros">
+          <span class="tag tag-finanzas">Finanzas y Costos</span>
+          <h3>Costos y Finanzas para no Financieros</h3>
+          <p>Aprendé a separar tus gastos personales del negocio, registrar transacciones y controlar tu flujo de caja semanal.</p>
+          <div class="meta">
+            <span>📅 6 clases</span>
+            <span>🎯 Nivel inicial</span>
+          </div>
+          <button 
+            class="btn-add" 
+            data-id="finanzas" 
+            data-title="Costos y Finanzas para no Financieros" 
+            data-schedule="Martes 18:00"
+          >
+            Agregar a mi agenda
+          </button>
+        </article>
+
+        <!-- Curso 2: Lean Canvas / Estrategia -->
+        <article class="course" data-category="estrategia" data-level="inicial" data-title="Diseñá tu Modelo de Negocio (Lean Canvas)">
+          <span class="tag tag-estrategia">Modelo de Negocio</span>
+          <h3>Diseñá tu Modelo de Negocio (Lean Canvas)</h3>
+          <p>Definí tu propuesta de valor, identificá a tu cliente ideal y validá tus productos con mínima inversión antes de lanzar.</p>
+          <div class="meta">
+            <span>📅 4 clases</span>
+            <span>🎯 Nivel inicial</span>
+          </div>
+          <button 
+            class="btn-add" 
+            data-id="canvas" 
+            data-title="Diseñá tu Modelo de Negocio (Lean Canvas)" 
+            data-schedule="Jueves 19:00"
+          >
+            Agregar a mi agenda
+          </button>
+        </article>
+
+        <!-- Curso 3: Marketing & Redes -->
+        <article class="course" data-category="marketing" data-level="inicial" data-title="Ventas por WhatsApp y Redes Sociales">
+          <span class="tag tag-marketing">Marketing y Ventas</span>
+          <h3>Ventas por WhatsApp y Redes Sociales</h3>
+          <p>Optimizá WhatsApp Business con catálogo y respuestas rápidas. Creá contenido en Instagram y TikTok que convierta en ventas.</p>
+          <div class="meta">
+            <span>📅 5 clases</span>
+            <span>🎯 Nivel inicial</span>
+          </div>
+          <button 
+            class="btn-add" 
+            data-id="redes" 
+            data-title="Ventas por WhatsApp y Redes Sociales" 
+            data-schedule="Lunes 17:00"
+          >
+            Agregar a mi agenda
+          </button>
+        </article>
+
+        <!-- Curso 4: Precios y Punto de Equilibrio -->
+        <article class="course" data-category="finanzas" data-level="intermedio" data-title="Fijación de Precios y Punto de Equilibrio">
+          <span class="tag tag-finanzas">Finanzas y Costos</span>
+          <h3>Fijación de Precios y Punto de Equilibrio</h3>
+          <p>Dejá de cobrar al ojo. Calculá tu margen de ganancia real, costos fijos por producto y el volumen mínimo de ventas requerido.</p>
+          <div class="meta">
+            <span>📅 4 clases</span>
+            <span>🎯 Nivel intermedio</span>
+          </div>
+          <button 
+            class="btn-add" 
+            data-id="precios" 
+            data-title="Fijación de Precios y Punto de Equilibrio" 
+            data-schedule="Miércoles 18:30"
+          >
+            Agregar a mi agenda
+          </button>
+        </article>
+
+        <!-- Curso 5: Operaciones y Stock -->
+        <article class="course" data-category="operaciones" data-level="intermedio" data-title="Gestión de Stock y Proveedores">
+          <span class="tag tag-operaciones">Operaciones y Stock</span>
+          <h3>Gestión de Stock y Proveedores</h3>
+          <p>Evitá tener dinero parado en mercadería. Controlá inventarios, tiempos de reposición y técnicas de negociación con proveedores.</p>
+          <div class="meta">
+            <span>📅 6 clases</span>
+            <span>🎯 Nivel intermedio</span>
+          </div>
+          <button 
+            class="btn-add" 
+            data-id="operaciones" 
+            data-title="Gestión de Stock y Proveedores" 
+            data-schedule="Viernes 16:00"
+          >
+            Agregar a mi agenda
+          </button>
+        </article>
+
+        <!-- Curso 6: Legal y Formalización -->
+        <article class="course" data-category="legal" data-level="inicial" data-title="Monotributo y Formalización Comercial">
+          <span class="tag tag-legal">Legal y Formalización</span>
+          <h3>Monotributo y Formalización Comercial</h3>
+          <p>Conocé los pasos para formalizar tu negocio, emitir facturas electrónicas, usar medios de pago digitales y proteger tu marca.</p>
+          <div class="meta">
+            <span>📅 3 clases</span>
+            <span>🎯 Nivel inicial</span>
+          </div>
+          <button 
+            class="btn-add" 
+            data-id="legal" 
+            data-title="Monotributo y Formalización Comercial" 
+            data-schedule="Sábados 10:00"
+          >
+            Agregar a mi agenda
+          </button>
+        </article>
+
+      </div>
+
+      <!-- Estado vacío cuando no hay resultados de búsqueda -->
+      <p id="no-results">🔍 No encontramos cursos con esos filtros. Probá con otra búsqueda o categoría.</p>
+    </section>
+
+    <!-- Columna Derecha: Panel de Agenda e Inscripción -->
+    <aside>
+      <div class="aside-head">
+        <h2>Mi Plan de Cursos</h2>
+        <span class="count" id="count">0 cursos</span>
+      </div>
+      
+      <p id="empty">Todavía no seleccionaste ningún curso para tu formación.</p>
+      
+      <!-- Lista dinámica de cursos elegidos -->
+      <ul id="schedule"></ul>
+      
+      <button id="confirm" disabled>Confirmar Plan de Capacitación</button>
+    </aside>
+  </main>
+
+  <!-- Notificación flotante (Toast) -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Lógica JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
